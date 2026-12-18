@@ -1,1 +1,24 @@
-
+name: Build FNExporter
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: FNExporter
+      - uses: actions/checkout@v4
+        with:
+          repository: FabianFG/CUE4Parse
+          submodules: recursive
+          path: CUE4Parse
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet publish FNExporter/FNExporter.csproj -c Release -o dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FNExporter-exe
+          path: dist/FNExporter.exe
