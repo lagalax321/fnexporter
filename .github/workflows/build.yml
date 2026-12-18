@@ -16,7 +16,7 @@ jobs:
           path: CUE4Parse
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 9.0.x
       - run: dotnet publish FNExporter/FNExporter.csproj -c Release -o dist
       - uses: actions/upload-artifact@v4
         with:
